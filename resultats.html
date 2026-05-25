@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Résultats du matching</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+      {% if global_score < 40 %}
+        <div class="mb-6 rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-3 font-semibold">
+          Profil insuffisant
+        </div>
+      {% endif %}
+
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <div class="text-2xl font-bold text-gray-900">Résultats du matching IA</div>
+          <div class="text-sm text-gray-600">Offre: {{ offre.titre }} • Candidat: {{ candidat.nom }}</div>
+        </div>
+        <a href="/dashboard" class="text-sm text-indigo-600 hover:text-indigo-800 font-semibold">← Dashboard</a>
+      </div>
+
+      <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <!-- Score global -->
+          <div>
+            <div class="flex items-center gap-4">
+              <div class="w-24 h-24 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center">
+                <div class="text-center">
+                  <div class="text-2xl font-extrabold text-gray-900">{{ global_score }}/100</div>
+                  <div class="text-xs text-gray-500">Score global</div>
+                </div>
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-gray-900">Synthèse</div>
+                <div class="text-sm text-gray-600 mt-1">
+                  Similarité calculée avec TF‑IDF + cosine. Sous-scores: compétences, expérience, formation, langues.
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <div class="text-sm font-semibold text-gray-900 mb-3">Compétences manquantes</div>
+              {% if competences_missing %}
+                <div class="flex flex-wrap gap-2">
+                  {% for m in competences_missing %}
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">{{ m }}</span>
+                  {% endfor %}
+                </div>
+              {% else %}
+                <div class="text-sm text-green-700 font-semibold">Aucune compétence manquante détectée.</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Barres -->
+          <div>
+            <div class="text-sm font-semibold text-gray-900 mb-3">Détails</div>
+
+            <div class="space-y-5">
+              {% set cs = competences_score %}
+              {% set es = experience_score %}
+              {% set fs = formation_score %}
+              {% set ls = langues_score %}
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="text-sm font-medium text-gray-700">Compétences</div>
+                  <div class="text-xs text-gray-500">{{ competences_score }}/100</div>
+                </div>
+                <div class="h-3 rounded-full bg-gray-100">
+                  <div class="h-3 rounded-full bg-indigo-500" style="width: {{ competences_score }}%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="text-sm font-medium text-gray-700">Expérience</div>
+                  <div class="text-xs text-gray-500">{{ experience_score }}/100</div>
+                </div>
+                <div class="h-3 rounded-full bg-gray-100">
+                  <div class="h-3 rounded-full bg-blue-500" style="width: {{ experience_score }}%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="text-sm font-medium text-gray-700">Formation</div>
+                  <div class="text-xs text-gray-500">{{ formation_score }}/100</div>
+                </div>
+                <div class="h-3 rounded-full bg-gray-100">
+                  <div class="h-3 rounded-full bg-green-500" style="width: {{ formation_score }}%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div class="text-sm font-medium text-gray-700">Langues</div>
+                  <div class="text-xs text-gray-500">{{ langues_score }}/100</div>
+                </div>
+                <div class="h-3 rounded-full bg-gray-100">
+                  <div class="h-3 rounded-full bg-purple-500" style="width: {{ langues_score }}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="rounded-xl border border-gray-200 p-4">
+                <div class="text-sm font-semibold text-gray-900 mb-2">Points forts</div>
+                <ul class="space-y-2">
+                  {% for p in points_forts %}
+                    <li class="text-sm text-gray-700">• {{ p }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+              <div class="rounded-xl border border-gray-200 p-4">
+                <div class="text-sm font-semibold text-gray-900 mb-2">Points à améliorer</div>
+                <ul class="space-y-2">
+                  {% for p in points_a_ameliorer %}
+                    <li class="text-sm text-gray-700">• {{ p }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecrutAI - Plateforme de Recrutement par IA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-brain text-primary"></i> RecrutAI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#features">Fonctionnalités</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item">
+                        <a class="btn btn-login" href="/login">Connexion</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-signup" href="/login">Inscription</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            L'IA pour <span class="gradient-text">transformer</span> votre recrutement
+                        </h1>
+                        <p class="hero-subtitle">
+                            Analysez les CV automatiquement, trouvez les meilleurs candidats et assistez les avec notre chatbot intelligent
+                        </p>
+                        <div class="hero-cta mt-5">
+                            <a href="/login" class="btn btn-primary-custom btn-lg me-3">
+                                <i class="fas fa-rocket"></i> Commencer maintenant
+                            </a>
+                            <a href="#features" class="btn btn-outline-primary btn-lg">
+                                <i class="fas fa-arrow-down"></i> En savoir plus
+                            </a>
+                        </div>
+                        <div class="hero-stats mt-5">
+                            <div class="stat">
+                                <h3>1000+</h3>
+                                <p>CV analysés</p>
+                            </div>
+                            <div class="stat">
+                                <h3>95%</h3>
+                                <p>Précision IA</p>
+                            </div>
+                            <div class="stat">
+                                <h3>24h</h3>
+                                <p>Support chat</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <div class="floating-card card-1">
+                            <i class="fas fa-file-pdf"></i>
+                            <p>Upload CV</p>
+                        </div>
+                        <div class="floating-card card-2">
+                            <i class="fas fa-brain"></i>
+                            <p>Analyse IA</p>
+                        </div>
+                        <div class="floating-card card-3">
+                            <i class="fas fa-chart-bar"></i>
+                            <p>Score Match</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section py-5">
+        <div class="container text-center">
+            <h2 class="mb-4">Prêt à transformer votre recrutement ? 🚀</h2>
+            <p class="lead mb-4">Commencez gratuitement et découvrez la puissance de l'IA pour votre processus de recrutement</p>
+            <a href="/login" class="btn btn-primary-custom btn-lg me-3">
+                <i class="fas fa-user-plus"></i> Créer un compte
+            </a>
+            <a href="/login" class="btn btn-outline-primary btn-lg">
+                <i class="fas fa-sign-in-alt"></i> Se connecter
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h6 class="fw-bold mb-3">RecrutAI</h6>
+                    <p class="text-muted small">Plateforme intelligente de recrutement basée sur l'IA pour transformer votre processus de sélection.</p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h6 class="fw-bold mb-3">Liens</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#features">Fonctionnalités</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4">
+                    <h6 class="fw-bold mb-3">Nous Contacter</h6>
+                    <p class="text-muted small">
+                        <i class="fas fa-envelope"></i> info@recrutai.com<br>
+                        <i class="fas fa-phone"></i> +33 1 23 45 67 89
+                    </p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center text-muted small">
+                <p>&copy; 2026 RecrutAI. Tous droits réservés. | <a href="#">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
